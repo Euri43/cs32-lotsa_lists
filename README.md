@@ -32,10 +32,6 @@ The proof sketches of time complexities of every implementation can be found in 
 
 
 
-
-
-
-
 How are They Implemented?
 
 Doubly Linked List
