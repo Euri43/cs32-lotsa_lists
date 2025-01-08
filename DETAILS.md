@@ -55,3 +55,107 @@ Meanwhile, `pop_left` and `pop_right` are implemented by decrementing the size a
 - **get** and **set** functions are almost identical in implementation, wherein they access the elements using the index without the use of any loops, achieving O(1). The only difference is that `get` will return the data stored in the desired index while `set` will change data. If the index is not within the range of the current number of elements in the array, then it will do nothing for the `set` function and will print the name of the error in the terminal and will stop running.
 
 - **reverse** is implemented in two different ways similar to the way we implemented it in the doubly linked list. For the O(n) reverse, whenever the reverse is called, it tries to copy the entire array but in reverse order. However, for the O(1) reverse, the attribute `is_reversed` (false by default) is used to achieve O(1). When the reverse  function is called, it will flip it into !(is_reversed). If is_reversed is true, functions in the array (push, pop, peek, get, and set functions) will work in reverse. For instance, if push_left is called with is_reversed being true, then it will do push_right logic.
+
+# Detailed Explanation of Skip List Implementation
+
+This document provides an in-depth explanation of the implementation details of the skip list data structure. Each function and aspect of the code is discussed to offer clarity and context for its purpose and mechanics.
+
+##Skip List
+### Structure Definitions
+#### skip_node
+This structure represents an individual node in the skip list. Each node contains:
+- A value (`int64_t`)
+- Pointers to the next node in the same layer (`next`)
+- The node in the layer below (`below`)
+- The previous node in the same layer (`prev`)
+
+#### list
+This structure defines the skip list itself, including:
+- An array of sentinel nodes for each layer (`layers`)
+- A pointer to the rightmost node in the base layer (`rightmost`)
+- The current number of elements (`size`)
+- The maximum level of the skip list (`max_level`)
+
+## Helper Functions
+
+### coin_flip
+This function simulates a coin toss to determine whether a node is promoted to the next layer. It returns true with a 50% probability, ensuring a balanced skip list structure.
+
+### create_node
+Located in the helper section, this function dynamically allocates memory for a new `skip_node`, initializes its fields, and returns a pointer to the node. This is a crucial utility for constructing the skip list.
+
+## Key Operations
+
+### make
+This function initializes a new skip list. It takes an integer `n` (number of elements) and an array of integers `seq` as input. It:
+- Creates sentinel nodes for each layer.
+- Inserts elements into the base layer in sequence.
+- Uses the `coin_flip` function to determine promotions for newly added nodes.
+- Updates the maximum level of the skip list (`max_level`).
+
+### push_left
+This function inserts a value at the start of the skip list:
+- The new node is added at the beginning of the base layer.
+- If the list was previously empty, the rightmost pointer is updated.
+- The node may be promoted to higher layers based on the `coin_flip` function, and links are adjusted accordingly.
+
+### push_right
+This function adds a value to the end of the skip list:
+- Inserts the new node at the end of the base layer.
+- Updates the rightmost pointer.
+- Promotes the node to higher layers using the `coin_flip` function, similar to `push_left`.
+
+### pop_left
+This function removes the first element from the skip list:
+- Traverses all layers to locate and remove corresponding nodes.
+- Frees memory for the removed nodes.
+- Updates the size of the list and adjusts the rightmost pointer if the list becomes empty.
+
+### pop_right
+This function removes the last element from the skip list:
+- Traverses each layer to find and remove the last node.
+- Adjusts pointers and frees memory for removed nodes.
+- Updates the rightmost pointer.
+
+### peek_left
+Retrieves the value of the first element in the base layer. Returns -1 if the list is empty.
+
+### peek_right
+Retrieves the value of the last element in the base layer. Returns -1 if the list is empty.
+
+### size
+Returns the current number of elements in the skip list.
+
+### empty
+Checks whether the skip list is empty. Returns true if the size is 0.
+
+### get
+Fetches the value of the element at a specified index `i` in the base layer:
+- Validates the index.
+- Traverses the base layer to find the corresponding node.
+- Returns the value of the node, or -1 for invalid indices.
+
+### set
+Updates the value of the element at a specified index `i`:
+- Locates the node in the base layer.
+- Updates the value in the node and propagates changes to nodes in higher layers linked to it.
+
+### reverse
+Reverses the order of elements in the skip list:
+- Traverses and reverses the `next` and `prev` pointers in the base layer.
+- Updates the rightmost pointer.
+- Reverses the links in higher layers to maintain consistency.
+
+## Key Implementation Details
+
+### Layer Management
+- Each layer is managed independently, and links between layers ensure efficient traversal.
+- The `coin_flip` function balances the skip list by probabilistically promoting nodes.
+
+### Memory Management
+- Nodes are dynamically allocated and freed during insertion and deletion to optimize memory usage.
+- Care is taken to avoid memory leaks by ensuring all nodes are properly freed when removed.
+
+### Edge Cases
+- Operations handle edge cases such as empty lists, invalid indices, and boundary conditions gracefully.
+- Functions like `pop_left` and `pop_right` adjust pointers to maintain list integrity even when the list becomes empty.
