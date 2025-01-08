@@ -11,7 +11,6 @@ In the repository, it contains the following files:
 - `Reverse_O(1)` Folder
   - `Doubly_linked_list.c`
   - `Dynamic_array.c`
-  - `Skip_list.c`
   - `Sequence_of_trees.c`
   - `Unit_Test.c`
 - `Reverse_O(n)` Folder
