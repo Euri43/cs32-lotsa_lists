@@ -126,6 +126,103 @@ The reverse operation involves restructuring the skip list so that all elements 
 
 
 
+# Unit Testing
+
+## How to Compile and Run Tests
+
+### Prerequisites
+- Ensure you have gcc (GNU Compiler Collection) installed on your system.
+- Open a terminal or command prompt (cmd on Windows).
+
+### Steps
+
+1. Navigate to the directory containing the source code files using the `cd` command in your terminal. For example:
+    ```bash
+    cd path\to\your\source\code
+    ```
+
+2. To compile the test cases with the implementation, use the following command:
+    ```bash
+    gcc -o test test.c unit_tests.c
+    ```
+    Replace `unit_tests.c` with the specific test file you want to use (e.g., `unit_tests_n.c` for alternative test cases).
+
+3. Once compilation is successful, run the compiled program by entering:
+    ```bash
+    test
+    ```
+
+4. If all tests pass, you should see the following output in your command prompt:
+    ```
+    Test Case 1 passed: Initialization works correctly.
+    Test Case 2 passed: Pop_left and pop_right work correctly.
+    Test Case 3 passed: Push_left and push_right work correctly.
+    Test Case 4 passed: Reverse works correctly.
+    Test Case 5 passed: Set function works correctly.
+    Test Case 6 passed: Size, get, and peek work correctly.
+    Test Case 7 passed: Edge cases for empty list work correctly.
+    Test Case 8 passed: Resizing works correctly.
+    
+    All tests passed!
+    ```
+
+## Adding Additional Unit Tests
+
+If you wish to add more unit tests to verify additional scenarios or edge cases, follow these steps:
+
+### 1. Create a New Test File
+Create a new `.c` file (e.g., `unit_tests_extra.c`) in the same directory as your source code.
+
+In this file:
+
+- Include the necessary headers:
+    ```c
+    #include <stdio.h>
+    #include "test.c" // Or the header where your list functions are defined
+    ```
+
+- Define your new test functions. Each test should validate specific functionality or edge cases. Example:
+    ```c
+    void test_push_pop_combination() {
+        list_t* list = make();
+        push_left(list, 10);
+        push_right(list, 20);
+        int val1 = pop_left(list);
+        int val2 = pop_right(list);
+        
+        if (val1 == 10 && val2 == 20) {
+            printf("Test Case X passed: Push and Pop combination works correctly.\n");
+        } else {
+            printf("Test Case X failed.\n");
+        }
+        destroy(list);
+    }
+    ```
+
+- Write a `main()` function in the same file to call the test functions:
+    ```c
+    int main() {
+        test_push_pop_combination();
+        // Add calls to other test functions here.
+        return 0;
+    }
+    ```
+
+### 2. Compile the Test File
+Use the same process as before to compile the new test file. For example:
+    ```bash
+    gcc -o test_extra test.c unit_tests_extra.c
+    ```
+    Replace `test_extra` with your desired output file name.
+
+### 3. Run the Test File
+Execute the compiled program in the terminal:
+    ```bash
+    test_extra
+    ```
+Verify that your new tests pass. Successful tests will print the corresponding "Test Case passed" messages.
+
+
 ## References
 
 ### For Dynamic Array:
