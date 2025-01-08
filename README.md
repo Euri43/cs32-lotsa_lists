@@ -13,7 +13,7 @@ In the repository, it contains the following files:
   - `dynamic_array.c`
   - `seq_of_trees.c`
   - `unit_tests.c`
-- `source_codes_O(n)` Folder
+- `source_codes_O(n)` folder
   - `dynamic_array_n.c`
   - `skip_list_n.c`
   - `unit_tests_n.c`
