@@ -145,11 +145,16 @@ Thus, merging runs logarithmically, resulting in an overall time complexity of O
 ### 6. Empty: O(1) worst-case
 - **Checking if empty:** Only checks the size of the list or whether the head and tail pointers are null. The complexity is O(1).
 
-### 7. Get/Set: O(log n) expected
-- **Accessing an element:** The tree structure allows us to navigate down from the root of the correct tree to the desired node in O(log n). Since we need to go down the height of the tree (which is logarithmic in terms of the number of elements), the expected complexity for get and set is O(log n).
+### 7. get Function: O(log n) worst case
+**Traversal of Trees:** We start at the head or tail of the list, depending on whether the list is reversed. At each tree in the list, we check its size (which is `2^k`, where `k` is the tree type). We move through the trees, adjusting the index relative to the tree's size.
+**Traversal within a Tree:** For a given tree, the index is used to navigate to the exact node within that tree. Since each tree has `2^k` elements, navigating within the tree involves walking down the tree, which takes `O(k)`, where `k` is the height of the tree. Traversing through trees takes `O(log n)` because the number of trees is logarithmic in terms of the total number of elements (i.e., `n`). Within each tree, we traverse down the tree to access the desired element, which takes `O(k)`. Since `k` is logarithmic in the size of the tree, the complexity of accessing a single element is expected to be `O(log n)`.
 
-### 8. Reverse: O(1) worst-case
+### 8. set Function: O(log n) worst case
+**Traversal of Trees:** Just like `get`, we traverse through the list of trees to find the appropriate tree that contains the index `i`. The time complexity of this traversal is `O(log n)`, since we are effectively walking through a list of logarithmic length.
+**Traversal within a Tree:** Once we find the correct tree, we need to navigate down the tree to find the node at index `i`. Since the tree is a complete binary tree, this traversal involves walking down a path from the root to the leaf node corresponding to the index, which takes `O(k)`, where `k` is the height of the tree. The time complexity is similar to `get`. We have `O(log n)` complexity for traversing through the trees and `O(k)` complexity for traversing down a tree. Since `k` is logarithmic in the number of elements, the overall expected time complexity is `O(log n)`.
+
+### 9. Reverse: O(1) worst-case
 - **Toggling reverse state:** Reversing the list only requires flipping the is_reversed boolean flag, so the running time is always constant.
 
-### 9. Memory Complexity: O(n) expected
+### 10. Memory Complexity: O(n) expected
 - **Space for tree nodes:** Each tree node requires a constant amount of space, and the total number of nodes is proportional to the number of elements in the list. Thus, the space complexity is O(n).
