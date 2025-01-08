@@ -8,17 +8,15 @@
 
 In the repository, it contains the following files:
 - `README.md`
-- `Reverse_O(1)` Folder
-  - `Doubly_linked_list.c`
-  - `Dynamic_array.c`
-  - `Sequence_of_trees.c`
-  - `Unit_Test.c`
-- `Reverse_O(n)` Folder
-  - `Doubly_linked_list_n.c`
-  - `Dynamic_array_n.c`
-  - `Skip_list_n.c`
-  - `Sequence_of_trees_nc`
-  - `Unit_Test_n.c`
+- `source_codes_O(1)` folder
+  - `doubly_linked_list.c`
+  - `dynamic_array.c`
+  - `seq_of_trees.c`
+  - `unit_tests.c`
+- `source_codes_O(n)` Folder
+  - `dynamic_array_n.c`
+  - `skip_list_n.c`
+  - `unit_tests_n.c`
 - `DETAILS.md`
 - `PROOFS.md`
 
