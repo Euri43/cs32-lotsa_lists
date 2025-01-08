@@ -76,86 +76,207 @@ This structure defines the skip list itself, including:
 - The current number of elements (`size`)
 - The maximum level of the skip list (`max_level`)
 
-## Helper Functions
-
+### Helper Functions
 ### coin_flip
 This function simulates a coin toss to determine whether a node is promoted to the next layer. It returns true with a 50% probability, ensuring a balanced skip list structure.
 
 ### create_node
 Located in the helper section, this function dynamically allocates memory for a new `skip_node`, initializes its fields, and returns a pointer to the node. This is a crucial utility for constructing the skip list.
 
-## Key Operations
-
-### make
+### Key Operations
+#### make
 This function initializes a new skip list. It takes an integer `n` (number of elements) and an array of integers `seq` as input. It:
 - Creates sentinel nodes for each layer.
 - Inserts elements into the base layer in sequence.
 - Uses the `coin_flip` function to determine promotions for newly added nodes.
 - Updates the maximum level of the skip list (`max_level`).
 
-### push_left
+#### push_left
 This function inserts a value at the start of the skip list:
 - The new node is added at the beginning of the base layer.
 - If the list was previously empty, the rightmost pointer is updated.
 - The node may be promoted to higher layers based on the `coin_flip` function, and links are adjusted accordingly.
 
-### push_right
+#### push_right
 This function adds a value to the end of the skip list:
 - Inserts the new node at the end of the base layer.
 - Updates the rightmost pointer.
 - Promotes the node to higher layers using the `coin_flip` function, similar to `push_left`.
 
-### pop_left
+#### pop_left
 This function removes the first element from the skip list:
 - Traverses all layers to locate and remove corresponding nodes.
 - Frees memory for the removed nodes.
 - Updates the size of the list and adjusts the rightmost pointer if the list becomes empty.
 
-### pop_right
+#### pop_right
 This function removes the last element from the skip list:
 - Traverses each layer to find and remove the last node.
 - Adjusts pointers and frees memory for removed nodes.
 - Updates the rightmost pointer.
 
-### peek_left
+#### peek_left
 Retrieves the value of the first element in the base layer. Returns -1 if the list is empty.
 
-### peek_right
+#### peek_right
 Retrieves the value of the last element in the base layer. Returns -1 if the list is empty.
 
-### size
+#### size
 Returns the current number of elements in the skip list.
 
-### empty
+#### empty
 Checks whether the skip list is empty. Returns true if the size is 0.
 
-### get
+#### get
 Fetches the value of the element at a specified index `i` in the base layer:
 - Validates the index.
 - Traverses the base layer to find the corresponding node.
 - Returns the value of the node, or -1 for invalid indices.
 
-### set
+#### set
 Updates the value of the element at a specified index `i`:
 - Locates the node in the base layer.
 - Updates the value in the node and propagates changes to nodes in higher layers linked to it.
 
-### reverse
+#### reverse
 Reverses the order of elements in the skip list:
 - Traverses and reverses the `next` and `prev` pointers in the base layer.
 - Updates the rightmost pointer.
 - Reverses the links in higher layers to maintain consistency.
 
-## Key Implementation Details
-
-### Layer Management
+### Implementation Details
+#### Layer Management
 - Each layer is managed independently, and links between layers ensure efficient traversal.
 - The `coin_flip` function balances the skip list by probabilistically promoting nodes.
 
-### Memory Management
+#### Memory Management
 - Nodes are dynamically allocated and freed during insertion and deletion to optimize memory usage.
 - Care is taken to avoid memory leaks by ensuring all nodes are properly freed when removed.
 
-### Edge Cases
+#### Edge Cases
 - Operations handle edge cases such as empty lists, invalid indices, and boundary conditions gracefully.
 - Functions like `pop_left` and `pop_right` adjust pointers to maintain list integrity even when the list becomes empty.
+
+
+## Sequence of Trees 
+
+The dynamic list is implemented using the Sequence of Trees (SOT) strategy. This approach combines data structures—linked lists and trees—by representing and implementing a doubly linked list of perfect binary trees. The list is initialized using a struct with the following attributes:
+
+- `int size`: The current number of elements in the list.
+- `trees head`: A pointer to the head (starting element) of the list in the SOT.
+- `trees tail`: A pointer to the tail (ending element) of the list in the SOT.
+- `bool is_reversed`: An indicator of whether the list is reversed or not.
+
+This initialization is supported by two additional structures, `tree_node` and `trees`. The struct `tree_node` defines the structure of a single node in the tree and its key connections, while the struct `trees` defines the structure of the tree itself. Their attributes are listed below:
+
+### Struct Definitions
+
+#### tree_node
+- `int64_t val`: Stores the value of each element in the list.
+- `tree_node* left`: Pointer to the left child of the node.
+- `tree_node* right`: Pointer to the right child of the node.
+- `tree_node* leftmost_child`: Pointer to the leftmost node/child in the binary tree.
+- `tree_node* rightmost_child`: Pointer to the rightmost node/child in the binary tree.
+
+#### trees
+- `int type`: Indicates the tree type `k`, where `k` is the height of the tree (`k ≥ 0`). This determines the number of leaves in the tree.
+- `tree_node* root`: Pointer to the root of the binary tree.
+- `tree_node* leftmost`: Pointer to the leftmost node/child in the perfect binary tree.
+- `tree_node* rightmost`: Pointer to the rightmost node/child in the perfect binary tree.
+- `trees* prev`: Pointer to the previous tree in the doubly linked list.
+- `trees* next`: Pointer to the next tree in the doubly linked list.
+
+### Core Operations
+
+#### Make Function
+- Creates a single tree for each element in a list of size `n`.
+- Finds the middle element in the sequence and inserts it as a tree into the doubly linked list of trees.
+- Traverses from `i = 1` (the midpoint is already inserted) up to the middle element, creating and inserting trees on both sides.
+- Performs merging (if possible) using the concept of a binomial heap to create larger trees.
+- This process ensures that the list follows a rule of concatenating increasing and decreasing sequences.
+
+#### Push_left Function
+- Checks if the list is reversed.
+- Calls `make_tree` to create a single-node tree for insertion.
+- If the list is in its original order, inserts the tree at the head. If reversed, inserts the tree at the tail.
+- Performs merging (if possible) to maintain the SOT structure of perfect binary trees.
+
+#### Push_right Function
+- Similar to `push_left` but handles insertion at the tail in the original order (or at the head if reversed).
+
+#### Pop_left Function
+- Checks if the list is reversed.
+- Deletes the single-node tree at the head (or at the tail if reversed).
+- Calls a helper function `pop` to handle node deletion.
+
+#### Pop_right Function
+- Similar to `pop_left` but handles deletion at the tail (or the head if reversed).
+
+#### Peek_left Function
+- Uses the leftmost pointer to access the leftmost node of each tree.
+- Retrieves the single-node tree at the head (or tail if reversed).
+
+### Peek_right Function
+- Uses the rightmost pointer to access the rightmost node of each tree.
+- Retrieves the single-node tree at the tail (or head if reversed).
+
+#### Size Function
+- Returns the size of the list.
+- Runs in `O(1)`.
+
+#### Empty Function
+- Returns true if the list is empty or invalid, otherwise false.
+- Runs in `O(1)`.
+
+#### Get Function
+- Traverses the linked trees to find the tree containing the `i`-th element.
+- Calls `go_down` to traverse the tree and retrieve the value.
+- Runs in `O(log n)`.
+
+#### Set Function
+- Similar to `get` but replaces the `i`-th element with a new value.
+- Also calls `go_down`.
+
+#### Reverse Function
+- Toggles the `is_reversed` flag to reverse the list or restore its original order.
+
+### Helper Functions
+
+#### Set_node_val
+- Creates a type-0 tree (single node) with the specified value.
+- Initializes the node's left and right child pointers to NULL.
+- Sets itself as its own `leftmost_child` and `rightmost_child`.
+
+#### Make_tree_0
+- Creates a type-0 tree and connects it to the list.
+- Calls `set_node_val` to initialize the root, leftmost, and rightmost nodes.
+
+#### Merge
+- Combines two trees of the same type into a larger tree.
+- Creates a new root and increments the tree type.
+- Frees the memory of the original trees and returns the merged tree.
+- Runs in `O(1)`.
+
+#### Merge_left and Merge_right
+- Check for possible merges at the head or tail of the list.
+- Restore connections and maintain SOT structure.
+- Run in `O(log n)`.
+
+#### Unmerge
+- Splits a tree into two smaller trees.
+- Decrements the tree type by 1.
+- Updates connections and returns the resulting trees.
+- Runs in `O(1)`.
+
+#### Unmerge_left and Unmerge_right
+- Handle unmerging at the head or tail of the list.
+- Insert the resulting trees back into the list and check for further merging.
+
+#### Pop
+- Handles node deletion at the head or tail by calling `unmerge_left` or `unmerge_right`.
+- Runs in `O(log n)`.
+
+#### Go_down
+- Traverses down a tree to the targeted leaf.
+- Uses bitmasking to determine the traversal direction (left or right).
+- Runs in `O(log n)`.
