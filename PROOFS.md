@@ -1,10 +1,9 @@
-PROOF SKETCHES
+# PROOF SKETCHES
 
-##Dyhamic Array
-**![Click here for image of proof sketches of Dynamic Array Implementation](https://ibb.co/1GgbJY9)**
+## Dynamic Array
+![Click here for image of proof sketches of Dynamic Array Implementation](https://ibb.co/1GgbJY9)
 
-
-##Skip List
+## Skip List
 ## 1. make – O(l) expected
 ###  
 The `make` function creates a skip list with `n` elements and assigns them to the base layer. For each element, we flip a coin to determine whether it gets promoted to higher layers. Each coin flip has a 50% chance, meaning the number of nodes promoted to each layer decreases geometrically as we move up. In expectation, the number of levels created is `O(log n)`, but since we're capping it at `l = 16` layers, the complexity for inserting into all layers is expected to be constant at each level.
