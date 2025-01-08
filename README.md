@@ -20,12 +20,12 @@ In the repository, it contains the following files:
 - `DETAILS.md`
 - `PROOFS.md`
 
-To check the implementation of the dynamic list using the four categories with O(1) reverse, click the `Reverse_O(1)` Folder and open all the files inside that folder. If you want to check the implementations with O(n) reverse, then click the `Reverse_O(n)` Folder and open all the files inside that folder.
+All source codes in the `source_codes_O(1)` folder contain implementations with O(1) reverse, while those in the `source_codes_O(n)` folder contain implementations with O(n) reverse. These folders also contain their respective source codes for unit testing. 
 
-The proof sketches of time complexities of every implementation can be found in `PROOFS.md`. If you want a more detailed explanation for the implementation of every function, these details can be found in `DETAILS.md`.
+The proof sketches of every implementation can be found in `PROOFS.md`. If you want a more detailed explanation on the implementations of each of the 4 strategies, these details can be found in `DETAILS.md`.
+
 
 # How are They Implemented?
-
 
 ## Doubly Linked List
 The doubly linked list is implemented using the following:
@@ -209,6 +209,7 @@ Sentinel nodes simplify edge cases (e.g., inserting at the beginning or end of a
 
 ### Memory Efficiency:
 By dynamically allocating nodes and limiting promotions to `MAX_NUM_OF_LAYERS`, memory usage is controlled.
+
 
 
 
