@@ -3,6 +3,7 @@
 ## Dynamic Array
 ![Click here for image of proof sketches of Dynamic Array Implementation](https://ibb.co/1GgbJY9)
 
+
 ## Skip List
 ## 1. make – O(l) expected
 ###  
@@ -119,3 +120,36 @@ Result: Insert `13` into Level 0 and Level 1:
 
 - Level 1: 4 → 8 → 12 → 13 → 16 
 - Level 0: 1- 2- 3- 4- 5- 6- 7- 8- 9- 10- 11- 12 → 13 → 14- 15
+
+
+## Sequence of Trees
+### 1. Make: O(n) expected
+- **Initialization:** O(1)
+- **Inserting each node:** For each node, we either push it to the left or right and call merge operations.
+- **Inserting tree nodes:** Each insertion runs O(1) and we merge adjacent trees of the same type in O(log n).
+
+Thus, merging runs logarithmically, resulting in an overall time complexity of O(n) for constructing the sequence of trees.
+
+### 2. Push (Left/Right): O(log n) expected
+- **Inserting a new tree:** Insertions are O(1), and merging adjacent trees of the same type requires logarithmic time due to the binary nature of the merging process (i.e., trees of increasing sizes like binomial heaps). The time complexity is O(log n).
+
+### 3. Pop (Left/Right): O(log n) expected
+- **Unmerging and popping:** When popping an element, we may need to unmerge trees, which is the reverse of merging. Each unmerge takes O(1), but it may require log n unmerging operations (due to the nature of tree sizes). Thus, the total time complexity for popping is O(log n).
+
+### 4. Peek (Left/Right): O(1) worst-case
+- **Accessing a value:** Directly accesses the leftmost or rightmost node in the head or tail tree in O(1) time.
+
+### 5. Size: O(1) worst-case
+- **Size function:** Simply returns the size of the list in constant time. Thus, the running time is always constant.
+
+### 6. Empty: O(1) worst-case
+- **Checking if empty:** Only checks the size of the list or whether the head and tail pointers are null. The complexity is O(1).
+
+### 7. Get/Set: O(log n) expected
+- **Accessing an element:** The tree structure allows us to navigate down from the root of the correct tree to the desired node in O(log n). Since we need to go down the height of the tree (which is logarithmic in terms of the number of elements), the expected complexity for get and set is O(log n).
+
+### 8. Reverse: O(1) worst-case
+- **Toggling reverse state:** Reversing the list only requires flipping the is_reversed boolean flag, so the running time is always constant.
+
+### 9. Memory Complexity: O(n) expected
+- **Space for tree nodes:** Each tree node requires a constant amount of space, and the total number of nodes is proportional to the number of elements in the list. Thus, the space complexity is O(n).
