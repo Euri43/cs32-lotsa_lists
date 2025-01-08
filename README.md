@@ -106,13 +106,13 @@ To create a skip list, memory is allocated for the `struct skip_list`, and an in
 
 ## Operations
 
-### push (Insertion)
+### push
 During insertion, the value is added to the appropriate position in the lowest level, ensuring the level remains sorted. Then, based on the promotion probability, the node may be promoted to higher levels. New levels are created as needed, up to the maximum level. Each promotion step involves updating pointers for the new node and its neighbors. Insertion runs in O(log n) on average due to the probabilistic balancing of levels.
 
-### pop (Deletion)
+### pop
 During deletion, the value is located across all levels, and all references to the node are removed. Once the node is deleted from all levels, its memory is deallocated. If the value does not exist in the skip list, the operation is aborted. Deletion also runs in O(log n) on average.
 
-### peek (Access)
+### peek
 The peek operation allows retrieval of the smallest or largest value in the skip list, depending on the requested position. Accessing these boundary nodes runs in O(1) since they are directly reachable via the head or the last node in the lowest level.
 
 ### size
@@ -124,6 +124,89 @@ The `get` function retrieves the value stored at a specific index in the skip li
 ### reverse
 The reverse operation involves restructuring the skip list so that all elements are arranged in reverse order. In the O(n) implementation, nodes are reordered explicitly, adjusting all `next` and `down` pointers. 
 
+
+## Sequence of Trees
+
+### Structure Definitions
+#### tree_node
+Represents a single node in a tree. Each node contains:
+- `val`: The integer value stored at the node (used at the leaf nodes).
+- `left`, `right`: Pointers to the left and right children of the node.
+- `leftmost_child`, `rightmost_child`: Pointers to the leftmost and rightmost leaf nodes in the subtree rooted at this node.
+
+#### trees
+Represents a tree in the sequence of trees. Each tree contains:
+- `type`: The type of the tree, corresponding to the number of leaves (2^type).
+- `root`: A pointer to the root of the tree.
+- `leftmost`, `rightmost`: Pointers to the leftmost and rightmost nodes in the tree.
+- `prev`, `next`: Pointers to the previous and next trees in the sequence.
+
+#### list
+Represents the sequence of trees, which contains:
+- `size`: The total number of elements in the sequence.
+- `head`, `tail`: Pointers to the first and last trees in the sequence.
+- `is_reversed`: A boolean flag indicating whether the list is reversed.
+
+### Operations
+
+#### Construction
+#### list *make(int n, int64_t *seq)
+Constructs a sequence of trees from an array of integers. The sequence is divided into subtrees, which are inserted into the list while ensuring the tree types form a valid increasing-then-decreasing sequence.
+
+#### Insertion
+
+#### void push_left(list *l, int64_t v)
+Inserts a new value at the left end of the sequence. If necessary, merges trees to maintain the tree type ordering.
+
+#### void push_right(list *l, int64_t v)
+Inserts a new value at the right end of the sequence. If necessary, merges trees to maintain the tree type ordering.
+
+### Deletion
+
+#### bool pop_left(list *l)
+Removes the leftmost element from the sequence. The tree is unmerged if necessary, and nodes are freed.
+
+#### bool pop_right(list *l)
+Removes the rightmost element from the sequence. The tree is unmerged if necessary, and nodes are freed.
+
+### Access
+
+#### int64_t peek_left(list *l)
+Returns the value of the leftmost element in the sequence.
+
+#### int64_t peek_right(list *l)
+Returns the value of the rightmost element in the sequence.
+
+#### int size(list *l)
+Returns the total number of elements in the sequence.
+
+#### bool empty(list *l)
+Checks if the sequence is empty.
+
+#### int64_t get(list *l, int i)
+Returns the value at index `i` in the sequence. The index is accessed by descending into the correct tree in the list.
+
+#### void set(list *l, int i, int64_t v)
+Sets the value at index `i` in the sequence to `v`. The index is accessed by descending into the correct tree in the list.
+
+### Reversal
+
+#### void reverse(list *l)
+Reverses the order of the sequence by toggling the `is_reversed` flag. Operations are adjusted to handle reversed sequences.
+
+### Merging and Unmerging
+
+#### trees *merge(trees *x, trees *y)
+Merges two trees of the same type into a new tree of a higher type.
+
+#### trees *unmerge(trees *del_tree)
+Splits a tree into two smaller trees of lower types, provided the tree type is greater than 0.
+
+#### void merge_left(list *l)
+Merges adjacent trees from the left side of the list to maintain a valid sequence of tree types.
+
+#### void merge_right(list *l)
+Merges adjacent trees from the right side of the list to maintain
 
 
 # Unit Testing
