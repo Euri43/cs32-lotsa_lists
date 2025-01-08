@@ -26,6 +26,7 @@ The proof sketches of time complexities of every implementation can be found in 
 
 # How are They Implemented?
 
+
 ## Doubly Linked List
 The doubly linked list is implemented using the following:
 
@@ -49,7 +50,6 @@ As for the size, it runs in O(1) by accessing the attribute size in the struct l
 As for the get and set functions, they are almost identical in implementation, wherein they access the elements using the index without the use of any loops, achieving O(1). The only difference is that get will return the data stored in the desired index while set will change data. If the index is not within the range of the current number of elements in the array, then it will do nothing for the set function and will print the name of the error in the terminal and will stop running.
 
 As for the reverse, we implemented it in two different ways similar to the way we implemented it in the doubly linked list.  For the O(n) reverse, whenever the reverse is called, it tries to copy the entire array but in reverse order. However, for the O(1) reverse, the attribute is_reversed (false by default) is used to achieve O(1). When the reverse function is called, it will flip it into !(is_reversed). If is_reversed is true, functions in the array (push, pop, peek, get, and set functions) will work in reverse. For instance, if push_left is called with is_reversed being true, then it will do push_right logic. 
-
 
 
 ## Dynamic Array
@@ -80,7 +80,6 @@ Meanwhile, `pop_left` and `pop_right` are implemented by decrementing the size a
 - **get** and **set** functions are almost identical in implementation, wherein they access the elements using the index without the use of any loops, achieving O(1). The only difference is that `get` will return the data stored in the desired index while `set` will change data. If the index is not within the range of the current number of elements in the array, then it will do nothing for the `set` function and will print the name of the error in the terminal and will stop running.
 
 - **reverse** is implemented in two different ways similar to the way we implemented it in the doubly linked list. For the O(n) reverse, whenever the reverse is called, it tries to copy the entire array but in reverse order. However, for the O(1) reverse, the attribute `is_reversed` (false by default) is used to achieve O(1). When the reverse function is called, it will flip it into `!is_reversed`. If `is_reversed` is true, functions in the array (push, pop, peek, get, and set functions) will work in reverse. For instance, if `push_left` is called with `is_reversed` being true, then it will do `push_right` logic.
-
 
 
 ## Skip List
