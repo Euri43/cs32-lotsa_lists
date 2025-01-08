@@ -56,7 +56,7 @@ Meanwhile, `pop_left` and `pop_right` are implemented by decrementing the size a
 
 - **reverse** is implemented in two different ways similar to the way we implemented it in the doubly linked list. For the O(n) reverse, whenever the reverse is called, it tries to copy the entire array but in reverse order. However, for the O(1) reverse, the attribute `is_reversed` (false by default) is used to achieve O(1). When the reverse  function is called, it will flip it into !(is_reversed). If is_reversed is true, functions in the array (push, pop, peek, get, and set functions) will work in reverse. For instance, if push_left is called with is_reversed being true, then it will do push_right logic.
 
-##Skip List
+## Skip List
 
 ### Structure Definitions
 #### skip_node
