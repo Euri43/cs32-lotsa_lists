@@ -84,132 +84,45 @@ Meanwhile, `pop_left` and `pop_right` are implemented by decrementing the size a
 
 ## Skip List
 
-## 1. Structure Definitions
+### Structure Definition
+### struct skip_node
+The skip list is implemented using the following:
 
-### skip_node
-This structure represents a single node in the skip list. Each node stores:
-- `value`: The integer value held by the node.
-- `next`: Pointer to the next node in the same layer.
-- `below`: Pointer to the node directly below in the layer beneath (if it exists).
-- `prev`: Pointer to the previous node in the same layer.
+- `data`: An integer to store the value of the node.
+- `next`: A pointer to the next node at the same level.
+- `down`: A pointer to the node at the level below, if one exists.
 
-The inclusion of `prev` allows efficient backward traversal, which is important for operations like `reverse`.
+### struct skip_list
+- `head`: A pointer to the top-leftmost node in the skip list.
+- `max_level`: An integer representing the maximum number of levels in the skip list.
+- `probability`: A floating-point probability for determining whether a node gets promoted to a higher level.
+- `size`: An integer representing the number of elements in the skip list.
 
-### list
-This structure represents the skip list itself:
-- `layers[MAX_NUM_OF_LAYERS]`: Array of pointers to sentinel nodes for each layer. Sentinel nodes simplify operations by acting as "dummy heads."
-- `rightmost`: Pointer to the rightmost node in the bottom layer, allowing efficient access to the last element.
-- `size`: Tracks the total number of elements in the skip list.
-- `max_level`: Tracks the current maximum level of the skip list. This reduces unnecessary traversal of empty layers.
+## Implementation
 
-## 2. Helper Functions
+The skip list is a probabilistic data structure designed for efficient search, insertion, and deletion operations. Nodes are stored in multiple levels, where each level is a sorted linked list. Higher levels allow for faster traversal through the skip list, achieving logarithmic complexity for most operations.
 
-### coin_flip()
-Simulates a coin toss to determine whether a node should be promoted to a higher layer. This is essential for skip lists, as it maintains the probabilistic balancing of layers.
+To create a skip list, memory is allocated for the `struct skip_list`, and an initial level is constructed with a head node pointing to `NULL`. The maximum level and promotion probability are configurable parameters. Constructing an empty skip list runs in O(1).
 
-### create_node(value)
-Allocates memory for a new `skip_node` and initializes its fields. Used throughout the implementation to dynamically create new nodes.
+## Operations
 
-## 3. Core Functionality
+### push (Insertion)
+During insertion, the value is added to the appropriate position in the lowest level, ensuring the level remains sorted. Then, based on the promotion probability, the node may be promoted to higher levels. New levels are created as needed, up to the maximum level. Each promotion step involves updating pointers for the new node and its neighbors. Insertion runs in O(log n) on average due to the probabilistic balancing of levels.
 
-### make(int n, int64_t *seq)
-Creates a skip list and initializes it with an array of integers.
+### pop (Deletion)
+During deletion, the value is located across all levels, and all references to the node are removed. Once the node is deleted from all levels, its memory is deallocated. If the value does not exist in the skip list, the operation is aborted. Deletion also runs in O(log n) on average.
 
-#### Algorithm:
-- Sentinel nodes for each layer are created first to serve as "dummy heads."
-- The base layer is populated by inserting nodes sequentially from the input array.
-- Each node is considered for promotion to higher layers based on `coin_flip`.
-- If promoted, a copy of the node is added to the higher layer and linked to the lower-level node using `below`.
+### peek (Access)
+The peek operation allows retrieval of the smallest or largest value in the skip list, depending on the requested position. Accessing these boundary nodes runs in O(1) since they are directly reachable via the head or the last node in the lowest level.
 
-#### Reasoning:
-This ensures that nodes are evenly distributed across layers, making searches faster. The topmost layers contain fewer nodes, while the base layer contains all elements, maintaining the structure's efficiency.
+### size
+The size operation runs in O(1), simply returning the current size attribute of the skip list.
 
-### push_left(list *l, int64_t v)
-Inserts a new value at the beginning of the skip list.
+### get and set
+The `get` function retrieves the value stored at a specific index in the skip list, while `set` updates the value at that index. Both functions traverse the skip list levels to locate the desired index, running in O(log n). If the index is invalid, the operation is aborted.
 
-#### Algorithm:
-- The new node is inserted at the beginning of the base layer.
-- The node is considered for promotion, and if promoted, it is inserted at the beginning of the corresponding higher layers.
-
-#### Why this algorithm?
-Insertion at the leftmost position is direct and efficient due to the sentinel node. Promotion ensures probabilistic balancing.
-
-### push_right(list *l, int64_t v)
-Inserts a new value at the end of the skip list.
-
-#### Algorithm:
-- The new node is added after the rightmost node in the base layer.
-- The node is considered for promotion, and promoted nodes are added at the end of higher layers.
-
-#### Why this algorithm?
-Maintaining the rightmost pointer allows quick access to the end of the list. Promotion ensures the skip list remains balanced.
-
-### pop_left(list *l)
-Removes the first element from the skip list.
-
-#### Algorithm:
-- The node at the start of the base layer is removed.
-- Nodes corresponding to the same value in higher layers are also removed.
-
-#### Why this algorithm?
-By traversing each layer, the integrity of the skip list structure is preserved.
-
-### pop_right(list *l)
-Removes the last element from the skip list.
-
-#### Algorithm:
-- The rightmost node in the base layer is removed.
-- Nodes corresponding to the same value in higher layers are also removed.
-
-#### Why this algorithm?
-The rightmost pointer allows quick access to the last element. Traversing higher layers ensures the structure remains consistent.
-
-### peek_left(list *l) and peek_right(list *l)
-Return the value of the first or last element, respectively, without modifying the list. Efficient because the list maintains pointers to both ends.
-
-### size(list *l) and empty(list *l)
-Return the size of the list and whether it is empty, respectively. Both operations are constant-time (O(1)).
-
-### get(list *l, int i)
-Retrieves the value at the i-th position in the list.
-
-#### Algorithm:
-- Traverses the base layer until the i-th node is reached.
-
-#### Why this algorithm?
-Access in the base layer is direct and doesn't require searching through higher layers.
-
-### set(list *l, int i, int64_t v)
-Updates the value at the i-th position.
-
-#### Algorithm:
-- Traverses the base layer to locate the i-th node.
-- Updates the node's value and propagates the change to higher layers.
-
-#### Why this algorithm?
-Ensures consistency across all layers.
-
-### reverse(list *l)
-Reverses the order of the elements in the skip list.
-
-#### Algorithm:
-- Reverses the `next` and `prev` pointers in the base layer.
-- Updates higher layers to maintain the `below` links.
-
-#### Why this algorithm?
-Reversing the base layer first simplifies the process. Higher layers are adjusted to ensure integrity.
-
-## 4. Key Design Choices
-
-### Probabilistic Balancing:
-The use of `coin_flip` ensures the skip list remains balanced without requiring explicit rebalancing. This provides logarithmic complexity for most operations.
-
-### Sentinel Nodes:
-Sentinel nodes simplify edge cases (e.g., inserting at the beginning or end of a layer).
-
-### Memory Efficiency:
-By dynamically allocating nodes and limiting promotions to `MAX_NUM_OF_LAYERS`, memory usage is controlled.
-
+### reverse
+The reverse operation involves restructuring the skip list so that all elements are arranged in reverse order. In the O(n) implementation, nodes are reordered explicitly, adjusting all `next` and `down` pointers. 
 
 
 
