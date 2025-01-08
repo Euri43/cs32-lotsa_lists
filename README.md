@@ -213,3 +213,30 @@ Sentinel nodes simplify edge cases (e.g., inserting at the beginning or end of a
 
 ### Memory Efficiency:
 By dynamically allocating nodes and limiting promotions to `MAX_NUM_OF_LAYERS`, memory usage is controlled.
+
+
+
+## References
+
+### For Dynamic Array:
+- Falconer, D. (2024, January 21). Dynamic Arrays in C. YouTube. [https://www.youtube.com/watch?v=_KSKH8C9Gf0&t=568s](https://www.youtube.com/watch?v=_KSKH8C9Gf0&t=568s)
+- Portfolio Courses. (2021b, July 11). Dynamic Memory Allocation | C Programming Tutorial. YouTube. [https://www.youtube.com/watch?v=R0qIYWo8igs](https://www.youtube.com/watch?v=R0qIYWo8igs)
+- Quiwa, E. (2007). Data Structures, PH: Electronics Hobbyists Publishing House.
+- Reducible. (2019, December 4). The Simple and Elegant Idea behind Efficient Dynamic Arrays. YouTube. [https://www.youtube.com/watch?v=Ij7NQ-0mIVA](https://www.youtube.com/watch?v=Ij7NQ-0mIVA)
+- Stambaugh, N. (2024, May 5). Dynamic arrays in C. Medium. [https://medium.com/@nick-stambaugh/dynamic-arrays-in-c-fdc8a2f66b53](https://medium.com/@nick-stambaugh/dynamic-arrays-in-c-fdc8a2f66b53)
+
+### For Skip List:
+- Algorithms Lab. (2021, April 26). Skip Lists. YouTube. [https://www.youtube.com/watch?v=NDGpsfwAaqo&t=473s](https://www.youtube.com/watch?v=NDGpsfwAaqo&t=473s)
+- Antonov, D. (2024, April 18). Skip list from scratch: A guide. HackerNoon. [https://hackernoon.com/skip-list-from-scratch-a-guide](https://hackernoon.com/skip-list-from-scratch-a-guide)
+- MIT OpenCourseWare. (2016, March 5). 7. Randomization: Skip Lists. YouTube. [https://youtu.be/2g9OSRKJuzM?si=NdQ2JjMk2VMeqLOJ](https://youtu.be/2g9OSRKJuzM?si=NdQ2JjMk2VMeqLOJ)
+- Wang, S. (2020, August 20). 2-3: Skip List. YouTube. [https://www.youtube.com/watch?v=UGaOXaXAM5M&t=562s](https://www.youtube.com/watch?v=UGaOXaXAM5M&t=562s)
+- Wikimedia Foundation. (n.d.). Skip list. Wikipedia. [https://en.wikipedia.org/wiki/Skip_list](https://en.wikipedia.org/wiki/Skip_list)
+
+### For Sequence of Trees:
+- Akhtar, U. J. (2022, January 14). 6.2 Binomial Heap | Properties | Introduction | Structure Of Node | Advanced Data Structures. YouTube. [https://youtu.be/FtMzl6cmjkc?si=GFszk-z3uhNV1Iew](https://youtu.be/FtMzl6cmjkc?si=GFszk-z3uhNV1Iew)
+- Akhtar, U. J. (2022, January 24). 6.3 Merge Operation in Binomial Heaps | Advanced Data Structures. YouTube. [https://www.youtube.com/watch?v=-82Wd64fxtw](https://www.youtube.com/watch?v=-82Wd64fxtw)
+- Akhtar, U. J. (2022, January 31). 6.4 All Operations in Binomial Heaps | Advanced Data Structures. YouTube. [https://www.youtube.com/watch?v=ZN2Z2EITFC4](https://www.youtube.com/watch?v=ZN2Z2EITFC4)
+- Codearchery. (2020, August 7). Problems on Asymptotic Analysis #4. YouTube. [https://www.youtube.com/watch?v=8K4CKGMjoS4](https://www.youtube.com/watch?v=8K4CKGMjoS4)
+- GeeksforGeeks. (2024, December 16). Merge Two Binary Trees by doing Node Sum. [https://www.geeksforgeeks.org/merge-two-binary-trees-node-sum/](https://www.geeksforgeeks.org/merge-two-binary-trees-node-sum/)
+- NeetCode. (2021c, February 4). Merge Two Binary Trees - Leetcode 617. YouTube. [https://www.youtube.com/watch?v=QHH6rIK3dDQ](https://www.youtube.com/watch?v=QHH6rIK3dDQ)
+- Yang, E. (2020, February 9). Explaining the Binary Indexed Tree. Medium. [https://medium.com/@edison.cy.yang/explaining-the-binary-indexed-tree-34f27ad0a513](https://medium.com/@edison.cy.yang/explaining-the-binary-indexed-tree-34f27ad0a513)
