@@ -66,10 +66,10 @@ Each node in the skip list exists in the base layer, and some of them are promot
 ## Visual Sketches
 
 ### Skip List Example (n = 8):
-- Level 3: ------------- 16 -------------
-- Level 2: ------- 8 ------------- 16 ---
-- Level 1: -- 4 ---- 8 ---- 12 ---- 16 --
-- Level 0: 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 
+- Level 3: ------------- 16 -------------|
+- Level 2: ------- 8 ------------- 16 ---|
+- Level 1: -- 4 ---- 8 ---- 12 ---- 16 --|
+- Level 0: 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8 -|
 
 Operation like `get(4)` starts at level 3 and jumps down when necessary.
 In this example:
@@ -83,9 +83,9 @@ To show how searching through a skip list allows for logarithmic time complexity
 
 Skip List (n = 16):
 
-- Level 3:          ------ 16 ----
-- Level 2:     ---- 8 ------------- 16 ----
-- Level 1: -- 4 ----- 8 ---- 12 ---- 16 ---
+- Level 3:          ------ 16 ---------------|
+- Level 2:     ---- 8 ------------- 16 ------|
+- Level 1: -- 4 ----- 8 ---- 12 ---- 16 -----|
 - Level 0: 1- 2- 3- 4- 5- 6- 7- 8- 9- 10- 11- 12- 13- 14- 15- 16
 
 Search path for `13` (shown by arrows):
@@ -106,9 +106,9 @@ When you insert a new value into a skip list, the number of levels it occupies d
 
 Inserting nodes with random promotions (coin flip):
 
-- Level 3:                    16 
-- Level 2:         8                     16 
-- Level 1:    4          8         12     16 
+- Level 3: ---------------------------------------------------16 
+- Level 2: ---------------------8-----------------------------16 
+- Level 1: ---------4---------- 8-------------12--------------16
 - Level 0: 1- 2- 3- 4- 5- 6- 7- 8- 9- 10- 11- 12- 13- 14- 15- 16 
 
 For each new node (e.g., `13`), flip a coin for promotion:
