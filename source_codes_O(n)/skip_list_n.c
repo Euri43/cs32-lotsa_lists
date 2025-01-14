@@ -1,9 +1,4 @@
-#include <stdlib.h>
-#include <stdbool.h>
-#include <stdint.h>
-#include <time.h>
-
-#define MAX_NUM_OF_LAYERS 16  //Maximum number of layers (can be adjusted based on memory capacity)
+#include <skip.h>
 
 //Structure definition for a skip list node
 typedef struct skip_node {
@@ -20,21 +15,6 @@ typedef struct list {
     int size;                              //Current number of elements in the skip list
     int max_level;                         //Current maximum level of the skip list
 } list;
-
-//Function prototypes
-bool coin_flip();
-list *make(int n, int64_t *seq);
-void push_left(list *l, int64_t v);
-void push_right(list *l, int64_t v);
-bool pop_left(list *l);
-bool pop_right(list *l);
-int64_t peek_left(list *l);
-int64_t peek_right(list *l);
-int size(list *l);
-bool empty(list *l);
-int64_t get(list *l, int i);
-void set(list *l, int i, int64_t v);
-void reverse(list *l);
 
 //Coin flip function with a fixed 50% probability for "promotion" of nodes to higher layers
 bool coin_flip() {
