@@ -207,3 +207,36 @@ Thus, merging runs logarithmically, resulting in an overall time complexity of O
 
 ### 10. Memory Complexity: O(n) expected
 - **Space for tree nodes:** Each tree node requires a constant amount of space, and the total number of nodes is proportional to the number of elements in the list. Thus, the space complexity is O(n).
+
+### Proving There Are O(log n) Trees
+
+1. **Definition:**
+   - Let \( k \) be the type of the tree, and we know that \( k \) is also the height of the tree.
+   - In a binary tree, a node has exactly 2 children, hence the size of the tree (sequence of length using the leaves of the tree) is \( 2^k \).
+
+2. **Maximum Tree Type:**
+   - Let's say \( k \) is the largest tree type. Then, the maximum tree type would be \( 2^k \), hence \( n \geq 2^k \).
+   - \( 2^k \) can have concatenation of some decreasing and increasing tree types of positive integer that is less than \( k \), abiding by the additional rule of the problem.
+   - _Example:_ \( 2^k - k + 2^k - 1 + 2^k + 2^k - 1 + 2^k - k \)
+
+3. **Logarithmic Representation:**
+   - Since \( n \geq 2^k \), then \( \log n = k \).
+   - And since \( k \) is the highest value, other trees must be strictly smaller than \( k \) but more than 0 (this is possible with the help of inserting a new tree of type zero and merging it into a higher tree type, where merging runs \( O(\log n) \) since the highest possible merge is \( 2^k \)).
+
+4. **Visualization for \( n = 15 \):**
+   - Maximum tree type: \( \lfloor \log n \rfloor = 3 \).
+   - \( [k] = (1, 3, 2, 0) \) (Note: \( 2^1 + 2^3 + 2^2 + 2^0 = n \)).
+   - With this maximum number of trees created would be \( \lfloor \log n \rfloor + 1 \).
+
+5. **Conclusion:**
+   - Therefore, in the worst case, it runs \( O(\log n) \).
+
+### For Get and Set:
+
+1. **Accessing Any Index \( i \):**
+   - Since there are \( \lfloor \log n \rfloor + 1 \) number of trees, finding the right tree runs \( O(\log n) \).
+   - Since the max tree type is \( \lfloor \log n \rfloor \), accessing the correct index runs \( O(\log n) \) in the worst case.
+   - Therefore, \( O(\log n) + O(\log n) = O(\log n) \).
+
+2. **Time Complexity:**
+   - Time complexity goes the same with accessing index \( i \) and replacing its values, since replacing values runs \( O(1) \).
