@@ -1,8 +1,4 @@
-#include <stdbool.h>
-#include <stdint.h>
-#include <stdlib.h>
-#include <inttypes.h>
-#include <stdio.h>
+#include "dynamic.h"
 
 typedef struct list {
     int start;
@@ -12,20 +8,6 @@ typedef struct list {
     bool is_reversed;
     int64_t *array;
 } list;
-
-list *make(int n, int64_t *seq);
-void push_left(list *l, int64_t v);
-void push_right(list *l, int64_t v);
-bool pop_left(list *l);
-bool pop_right(list *l);
-int64_t peek_left(list *l);
-int64_t peek_right(list *l);
-int size(list *l);
-bool empty(list *l);
-int64_t get(list *l, int i);
-void reverse(list* l);
-
-
 
 list *make(int n, int64_t *seq) {
     // Memory Allocation
@@ -318,4 +300,3 @@ void reverse(list *l) {
     // Otherwise, flip the is_reversed state
     l->is_reversed = !l->is_reversed;
 }
-
