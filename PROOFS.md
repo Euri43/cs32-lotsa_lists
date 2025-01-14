@@ -1,7 +1,57 @@
 # PROOF SKETCHES
 
 ## Dynamic Array
-![Click here for image of proof sketches of Dynamic Array Implementation](https://ibb.co/1GgbJY9)
+## Dynamic Array
+## 1. make function - O(1)
+Let l be the length of the list and l = n.
+In the make function,
+- it takes O(1) to allocate memory to a list
+- it takes O(l) to allocate memoery to an array with size n (or l)
+- since it runs through the loop from i=0 to n, it takes O(l) to assign and copy every element from the given input sequence to the newly allocated memory of the array
+- it takes O(1) to set the default values of the fields of a list
+
+So,
+O(l) + O(l) + O(1) + O(1) &rarr; 0(l)
+Hence, makes function runs o(l).
+
+## 2. Push Left and Push Right - O(1) Amortized
+Let n be the current number of elements in the array.
+
+Since we are using a circular array, we can fill up the capacity of the array before doubling the current capacity of the array. This allows us to avoid shifiting of elements every time we push or insert an element, helping the push achieve O(1) most of the time.
+
+- **Over n operations,**
+    - **Cost of Doubling the Capacity:**
+        Starting from 1 element:
+        (1 + 2 + 4 + ... + n)
+        = (n + n/2 + n/4 + ... + 4 + 2 + 1)
+        = [(1 - 2 * log2(n) + 1) / (1 - 2)] = 2n - 1 ∈ O(n)
+
+- **Cost of Inserting n Elements:**
+    - Since per insert takes O(1), inserting elements n times takes O(n).
+    Total Cost / number of operations = [O(n) + O(n)] / n = O(n) / n = O(1)
+    Thus, it takes O(1) amortized for push functions.
+
+
+## Pop Right and Pop Left - O(1) Amortized
+Since we are using a circular dynamic array, we do not need to shift elements when we pop, especially from the left. We simply need to reduce the size of the list. Once the current number of elements in the array is less than half of the current capacity of the array (when it gets too "sparse"), we decrease the memory or capacity by half.
+
+Since it takes O(1) to remove an element, popping n elements takes O(n).
+When decreasing the capacity by half, starting at n elements:
+n + n/2 + n/4 + ... + 4 + 2 + 1 = 2n - 1 &rarr; O(n)
+
+**Total cost:**
+  Total cost / number of operations = [O(n) + O(n)] / n = O(n) / n = O(1)
+
+Thus, it takes O(1) amortized for pop functions.
+
+## Size, Empty, Get, Peek, and Set Functions - O(1)
+Since these functions only require a constant number of steps regardless of the size of the array or the input, they all run in O(1).
+
+## Reverse - O(1)
+Since we simply flip the static is_reverse to reverse all operations on the dynamic array, it takes O(1) to reverse a dynamic array.
+
+## Memory Complexity - O(n)
+By default, it uses n memory (where n is the number of elements in the list) with fixed number of field values with make function. During resizing, the worst-case memory usage is 2n due to copying of the old array and doubling its capacity. However, it becomes O(n) as it frees the old array. Hence, the space complexity is O(n).
 
 
 ## Skip List
