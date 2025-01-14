@@ -1,7 +1,6 @@
 # PROOF SKETCHES
 
 ## Dynamic Array
-## Dynamic Array
 ## 1. make function - O(1)
 Let l be the length of the list and l = n.
 In the make function,
